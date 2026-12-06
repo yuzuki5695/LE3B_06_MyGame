@@ -76,12 +76,7 @@
       <AdditionalOptions>/ignore:4049,4048 %(AdditionalOptions)</AdditionalOptions>
     </Link>
     <PostBuildEvent>
-      <Command>@echo off
-copy /Y "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxcompiler.dll" "$(TargetDir)dxcompiler.dll"
-if errorlevel 1 exit /b 1
-
-copy /Y "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dxil.dll"
-if errorlevel 1 exit /b 1</Command>
+      <Command>call "$(ProjectDir)CopyDxcDlls.bat" "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64" "$(TargetDir)"</Command>
     </PostBuildEvent>
     <PreBuildEvent>
       <Command>"$(SolutionDir)..\generated\outputs\$(Configuration)\AssetGenerator.exe" "$(SolutionDir).."</Command>
@@ -112,12 +107,7 @@ if errorlevel 1 exit /b 1</Command>
       <AdditionalOptions>/ignore:4020 %(AdditionalOptions)</AdditionalOptions>
     </Link>
     <PostBuildEvent>
-      <Command>@echo off
-copy /Y "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxcompiler.dll" "$(TargetDir)dxcompiler.dll"
-if errorlevel 1 exit /b 1
-
-copy /Y "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dxil.dll"
-if errorlevel 1 exit /b 1</Command>
+      <Command>call "$(ProjectDir)CopyDxcDlls.bat" "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64" "$(TargetDir)"</Command>
     </PostBuildEvent>
     <PreBuildEvent>
       <Command>"$(SolutionDir)..\generated\outputs\$(Configuration)\AssetGenerator.exe" "$(SolutionDir).."</Command>
