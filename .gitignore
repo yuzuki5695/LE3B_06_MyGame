@@ -17,35 +17,37 @@
 mono_crash.*
 
 # Build results
+# 生成物・ビルド出力
 generated/
-
-# --- 新規追加設定
-
-# ビルド成果物と中間ファイルを再帰的に除外
-# 階層を問わず、これらの中間ファイルや成果物を除外
+#-----------------------------------#
+# 独自の設定
+#-----------------------------------#
+# Visual Studio intermediate files
 **/*.pch
 **/*.pdb
-**/*.obj
 
-# --- 指摘された不要なディレクトリの再帰的除外 ---
-# project/externals/ 配下などにあるビルド用フォルダを全て除外
+# ビルドキャッシュやログ
+**/*.tlog/
+**/*.lastbuildstate
+**/*.log
+
+# ビルド用ディレクトリ
 **/x64/
 **/x86/
 **/Win32/
 **/ARM64/
 **/Profile/
-**/bin/
 **/out/
 **/build/
 
-# --- ビルドキャッシュやログの除外 ---
-**/*.tlog
-**/*.lastbuildstate
-**/*.log
+# *.obj は指定しない
+# ゲーム用の3Dモデル（OBJ）まで除外するのを防ぐ
+# DirectXTexの生成済みバイナリ
+/project/externals/DirectXTex/Bin/
 
-# --- 特定の外部ライブラリフォルダの明示的な除外 ---
-# 設定が不足していると指摘された箇所を直接指定
-project/externals/DirectXTex/Bin/
+#-----------------------------------#
+# 独自の設定
+#-----------------------------------#
 
 # Visual Studio 2015/2017 cache/options directory
 .vs/
